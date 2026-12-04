@@ -1,0 +1,9 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: '9022885'
+_src_path: /home/pascal/Code/project-template
+approvers: pgoell
+context: personal
+default_branch: master
+description: Audiobook library for the family, an installable web app
+project_name: hoerbuch
+stack: typescript
