@@ -1,5 +1,5 @@
-import { BookView } from "@/views";
+import { Shell } from "@/views";
 
 export default async function BookPage({ params }: { params: Promise<{ id: string }> }) {
-  return <BookView id={(await params).id} />;
+  return <Shell bookId={(await params).id} />;
 }

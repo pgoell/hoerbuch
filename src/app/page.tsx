@@ -1,5 +1,5 @@
-import { LibraryView } from "@/views";
+import { Shell } from "@/views";
 
 export default function Home() {
-  return <LibraryView />;
+  return <Shell />;
 }
