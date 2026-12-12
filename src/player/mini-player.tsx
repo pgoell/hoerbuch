@@ -22,7 +22,7 @@ export function MiniPlayer() {
             className="flex min-w-0 flex-1 items-center gap-3 text-left"
             aria-label="Player öffnen"
           >
-            <img src={`/api/books/${book.id}/cover`} alt="" className="size-11 rounded-md shadow-md" />
+            <img src={book.cover} alt="" className="size-11 rounded-md shadow-md" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold">{book.chapters[chapter]?.title}</span>
               <span className="block truncate text-xs text-white/70">{book.title}</span>

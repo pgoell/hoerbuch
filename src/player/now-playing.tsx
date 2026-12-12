@@ -115,7 +115,7 @@ export function NowPlaying() {
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center py-6">
             <img
-              src={`/api/books/${book.id}/cover`}
+              src={book.cover}
               alt=""
               className="aspect-square max-h-full w-full rounded-lg object-cover shadow-2xl shadow-black/60"
             />

@@ -118,7 +118,7 @@ export function PlayerProvider({ initial, children }: { initial: Book[]; childre
         title: target.chapters[n]?.title ?? "",
         artist: target.subtitle,
         album: target.title,
-        artwork: [{ src: `/api/books/${target.id}/cover`, sizes: "512x512", type: "image/png" }],
+        artwork: [{ src: target.cover, sizes: "512x512", type: "image/png" }],
       });
     }
   }, []);

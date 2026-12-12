@@ -12,6 +12,7 @@ const book: Book = {
     { title: "1. Eins", duration: 100 },
     { title: "2. Zwei", duration: 200 },
   ],
+  cover: "",
   progress: null,
 };
 
