@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import type { Book } from "@/library";
-import { listened, minutes, resumeAt, total, usePlayer } from "@/player";
+import { chapterName, listened, minutes, resumeAt, total, usePlayer } from "@/player";
+import { Porthole } from "@/scenery";
 
 function greeting(hour: number) {
   if (hour < 11) return "Guten Morgen";
@@ -14,35 +15,40 @@ function greeting(hour: number) {
   return "Guten Abend";
 }
 
+export const label = "text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase";
+
 function Continue({ book }: { book: Book }) {
   const player = usePlayer();
   const loaded = player.book?.id === book.id;
   const at = loaded ? { chapter: player.chapter, position: player.position } : resumeAt(book, player.placeOf(book));
   const playingHere = loaded && player.playing;
   return (
-    <section
-      className="relative flex items-center gap-4 overflow-hidden rounded-xl p-3 pr-4 ring-1 ring-white/10"
-      style={{
-        background: `linear-gradient(120deg, color-mix(in oklch, ${book.color} 85%, white 5%), oklch(0.2 0 0))`,
-      }}
-    >
-      <Link href={`/book/${book.id}`} className="flex min-w-0 flex-1 items-center gap-4">
-        <img src={book.cover} alt="" className="size-24 rounded-md shadow-xl shadow-black/40" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold tracking-wider text-white/60 uppercase">Weiterhören</span>
-          <span className="mt-1 block truncate text-lg font-bold">{book.chapters[at.chapter]?.title}</span>
-          <span className="block truncate text-sm text-white/70">{book.title}</span>
-          <Progress value={(100 * listened(book, at)) / total(book)} className="mt-3 h-1 bg-white/20" />
-        </span>
+    <section className="flex flex-col gap-3.5">
+      <Link href={`/book/${book.id}`} className="mt-3 ml-3 w-fit" aria-label={book.title}>
+        <img
+          src={book.cover}
+          alt=""
+          className="size-[150px] -rotate-6 rounded-3xl object-cover shadow-xl shadow-black/45"
+        />
       </Link>
-      <Button
-        size="icon"
-        className="size-12 shrink-0 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95"
-        onClick={() => (playingHere ? player.toggle() : player.play(book.id))}
-        aria-label={playingHere ? "Pause" : "Weiterhören"}
-      >
-        {playingHere ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
-      </Button>
+      <div className="flex items-center gap-3">
+        <Link href={`/book/${book.id}`} className="min-w-0 flex-1">
+          <span className={`block ${label}`}>Weiterhören</span>
+          <span className="mt-0.5 line-clamp-2 font-heading text-2xl leading-tight">
+            {chapterName(book.chapters[at.chapter]?.title ?? "")}
+          </span>
+          <span className="block truncate text-xs text-muted-foreground">{book.title}</span>
+        </Link>
+        <Button
+          size="icon"
+          className="size-[58px] shrink-0 rounded-full transition-transform hover:scale-105 active:scale-95"
+          onClick={() => (playingHere ? player.toggle() : player.play(book.id))}
+          aria-label={playingHere ? "Pause" : "Weiterhören"}
+        >
+          {playingHere ? <Pause className="size-6 fill-current" /> : <Play className="ml-0.5 size-6 fill-current" />}
+        </Button>
+      </div>
+      <Progress value={(100 * listened(book, at)) / total(book)} className="h-[5px] bg-foreground/25" />
     </section>
   );
 }
@@ -50,21 +56,18 @@ function Continue({ book }: { book: Book }) {
 function Shelf({ books }: { books: Book[] }) {
   const { placeOf } = usePlayer();
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">
       {books.map((book) => {
         const share = Math.min(100, (100 * listened(book, placeOf(book))) / total(book));
         return (
-          <Link
-            key={book.id}
-            href={`/book/${book.id}`}
-            className="group rounded-lg bg-card/60 p-3 transition-colors hover:bg-card"
-          >
-            <img src={book.cover} alt="" className="aspect-square w-full rounded-md shadow-lg shadow-black/40" />
-            <p className="mt-3 line-clamp-2 text-sm font-semibold">{book.title}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {share > 0 ? `${Math.round(share)} % gehört` : minutes(total(book))}
-            </p>
-            {share > 0 && <Progress value={share} className="mt-2 h-1 bg-white/15" />}
+          <Link key={book.id} href={`/book/${book.id}`} className="flex flex-col items-center gap-1 text-center">
+            <Porthole src={book.cover} fraction={share / 100} className="w-[100px]" />
+            <span className="line-clamp-3 text-[13px] leading-tight font-semibold">{book.title}</span>
+            {share > 0 ? (
+              <span className="text-xs font-bold text-primary">{Math.round(share)} % gehört</span>
+            ) : (
+              <span className="text-xs font-bold text-muted-foreground">{minutes(total(book))}</span>
+            )}
           </Link>
         );
       })}
@@ -79,16 +82,12 @@ export function LibraryView() {
   const recent = book ?? books.find((b) => placeOf(b));
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-32">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72"
-        style={{ background: `linear-gradient(180deg, ${recent?.color ?? "#1d2a4a"}99 0%, transparent 100%)` }}
-      />
-      <h1 className="pt-[calc(env(safe-area-inset-top)+1.75rem)] pb-5 text-3xl font-extrabold tracking-tight">
+    <main className="mx-auto flex max-w-3xl flex-col gap-3.5 px-5 pb-32 lg:px-0 lg:pb-0">
+      <h1 className="pt-[calc(env(safe-area-inset-top)+1.5rem)] font-heading text-[32px] leading-tight lg:pt-0 lg:text-[38px]">
         {hello}
       </h1>
       {recent && <Continue book={recent} />}
-      <h2 className="mt-9 mb-4 text-xl font-bold tracking-tight">Deine Hörbücher</h2>
+      <h2 className={`mt-2 ${label}`}>Deine Hörbücher</h2>
       <Shelf books={books} />
     </main>
   );

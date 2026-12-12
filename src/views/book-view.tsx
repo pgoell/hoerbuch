@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { listened, minutes, total, usePlayer } from "@/player";
 import { ChapterList } from "./chapter-list";
+import { label } from "./library-view";
 
 export function BookView({ id }: { id: string }) {
   const player = usePlayer();
@@ -18,52 +19,46 @@ export function BookView({ id }: { id: string }) {
   const playingHere = loaded && player.playing;
 
   return (
-    <main className="relative mx-auto max-w-3xl px-4 pb-32">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem]"
-        style={{ background: `linear-gradient(180deg, ${book.color} 0%, transparent 100%)` }}
-      />
-      <div className="pt-[calc(env(safe-area-inset-top)+0.75rem)]">
-        <Button asChild variant="ghost" size="icon" className="rounded-full bg-black/30 hover:bg-black/50">
+    <main className="mx-auto flex max-w-3xl flex-col gap-3 px-5 pb-32 lg:px-0 lg:pb-0">
+      <div className="pt-[calc(env(safe-area-inset-top)+0.75rem)] lg:hidden">
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="size-11 rounded-full bg-background/55 hover:bg-background/75"
+        >
           <Link href="/" aria-label="Zur Bibliothek">
             <ChevronLeft className="size-6" />
           </Link>
         </Button>
       </div>
-
-      <header className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end">
-        <img
-          src={book.cover}
-          alt=""
-          className="mx-auto aspect-square w-[min(15rem,65vw)] rounded-md shadow-2xl shadow-black/50 sm:mx-0 sm:w-56"
-        />
-        <div className="min-w-0">
-          <p className="hidden text-xs font-semibold tracking-wider uppercase sm:block">Hörbuch</p>
-          <h1 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">{book.title}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">{book.subtitle}</span>, {book.chapters.length} Kapitel,{" "}
-            {minutes(total(book))}
-          </p>
-        </div>
-      </header>
-
-      <div className="mt-6 flex items-center gap-4">
+      <img
+        src={book.cover}
+        alt=""
+        className="size-[124px] self-center rounded-3xl object-cover shadow-xl shadow-black/45 lg:size-[120px] lg:self-start"
+      />
+      <h1 className="font-heading text-[21px] leading-tight lg:text-[26px]">{book.title}</h1>
+      <p className="text-[13px] text-muted-foreground">
+        <span className="font-bold text-foreground">{book.subtitle}</span>, {book.chapters.length} Kapitel,{" "}
+        {minutes(total(book))}
+      </p>
+      <div className="flex items-center gap-3.5">
         <div className="flex-1">
-          <Progress value={(100 * heard) / total(book)} className="h-1 max-w-64 bg-white/15" />
-          <p className="mt-2 text-xs text-muted-foreground">
+          <Progress value={(100 * heard) / total(book)} className="h-[5px] bg-foreground/25" />
+          <p className="mt-2 text-[13px] text-muted-foreground">
             {heard > 1 ? `Noch ${minutes(total(book) - heard)}` : "Noch nicht angefangen"}
           </p>
         </div>
         <Button
           size="icon"
-          className="size-14 rounded-full shadow-lg shadow-black/40 transition-transform hover:scale-105 active:scale-95"
+          className="size-14 rounded-full transition-transform hover:scale-105 active:scale-95"
           onClick={() => (playingHere ? player.toggle() : player.play(book.id))}
           aria-label={playingHere ? "Pause" : "Abspielen"}
         >
           {playingHere ? <Pause className="size-6 fill-current" /> : <Play className="ml-0.5 size-6 fill-current" />}
         </Button>
       </div>
-
+      <h2 className={`mt-1 hidden lg:block ${label}`}>Kapitel</h2>
       <ChapterList book={book} />
     </main>
   );
