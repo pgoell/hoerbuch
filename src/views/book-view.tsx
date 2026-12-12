@@ -33,7 +33,7 @@ export function BookView({ id }: { id: string }) {
 
       <header className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end">
         <img
-          src={`/api/books/${book.id}/cover`}
+          src={book.cover}
           alt=""
           className="mx-auto aspect-square w-[min(15rem,65vw)] rounded-md shadow-2xl shadow-black/50 sm:mx-0 sm:w-56"
         />

@@ -27,7 +27,7 @@ function Continue({ book }: { book: Book }) {
       }}
     >
       <Link href={`/book/${book.id}`} className="flex min-w-0 flex-1 items-center gap-4">
-        <img src={`/api/books/${book.id}/cover`} alt="" className="size-24 rounded-md shadow-xl shadow-black/40" />
+        <img src={book.cover} alt="" className="size-24 rounded-md shadow-xl shadow-black/40" />
         <span className="min-w-0 flex-1">
           <span className="block text-xs font-semibold tracking-wider text-white/60 uppercase">Weiterhören</span>
           <span className="mt-1 block truncate text-lg font-bold">{book.chapters[at.chapter]?.title}</span>
@@ -59,11 +59,7 @@ function Shelf({ books }: { books: Book[] }) {
             href={`/book/${book.id}`}
             className="group rounded-lg bg-card/60 p-3 transition-colors hover:bg-card"
           >
-            <img
-              src={`/api/books/${book.id}/cover`}
-              alt=""
-              className="aspect-square w-full rounded-md shadow-lg shadow-black/40"
-            />
+            <img src={book.cover} alt="" className="aspect-square w-full rounded-md shadow-lg shadow-black/40" />
             <p className="mt-3 line-clamp-2 text-sm font-semibold">{book.title}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               {share > 0 ? `${Math.round(share)} % gehört` : minutes(total(book))}

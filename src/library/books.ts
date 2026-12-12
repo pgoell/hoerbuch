@@ -9,7 +9,7 @@ type BookFile = {
   chapters: (Chapter & { file: string })[];
 };
 
-const booksDir = () => process.env.BOOKS_DIR ?? "/data/books";
+export const booksDir = () => process.env.BOOKS_DIR ?? "/data/books";
 
 const validId = (id: string) => /^[a-z0-9][a-z0-9-]*$/.test(id);
 
