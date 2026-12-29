@@ -10,6 +10,7 @@ Audiobook library for the family, an installable web app
 - `src/views/`: the library and book pages
 - `src/components/ui/`: shadcn components, added with `bunx shadcn add`
 - `tests/`: vitest
+- `AGENTS.md`: Next.js breaking-changes guide; read it and `node_modules/next/dist/docs/` before writing Next.js code
 
 ## Commands
 
