@@ -1,6 +1,6 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
 _commit: '9022885'
-_src_path: /home/pascal/Code/project-template
+_src_path: gh:pgoell/project-template
 approvers: pgoell
 context: personal
 default_branch: master
